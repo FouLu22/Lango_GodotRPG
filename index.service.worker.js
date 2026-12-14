@@ -1,5 +1,5 @@
-// Retired service worker: an earlier build installed one that cached old game files.
-// This version clears those caches, removes itself and reloads open tabs.
+// Retired service worker: one deploy installed a caching worker. This version only
+// clears its caches and removes itself; it never reloads or controls the page.
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', (event) => {
 	event.waitUntil((async () => {
@@ -7,8 +7,5 @@ self.addEventListener('activate', (event) => {
 			await caches.delete(key);
 		}
 		await self.registration.unregister();
-		for (const client of await self.clients.matchAll({ type: 'window' })) {
-			client.navigate(client.url);
-		}
 	})());
 });
