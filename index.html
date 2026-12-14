@@ -92,8 +92,7 @@ body {
 		</style>
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
-<link rel="manifest" href="index.manifest.json">
-<style>canvas{image-rendering:pixelated}</style>
+<style>canvas{image-rendering:pixelated}</style><script>/* Kiana: remove any old service worker (see tools/web/index.service.worker.js) */(function(){if(!('serviceWorker' in navigator))return;var here=location.href.replace(/[^/]*([?#].*)?$/,'');var ctl=navigator.serviceWorker.controller;navigator.serviceWorker.getRegistrations().then(function(rs){return Promise.all(rs.filter(function(r){return r.scope.indexOf(here)===0}).map(function(r){return r.unregister()}))}).then(function(){return window.caches?caches.keys().then(function(ks){return Promise.all(ks.filter(function(k){return k.indexOf('The Legend of Ki')===0}).map(function(k){return caches.delete(k)}))}):null}).then(function(){if(ctl&&!sessionStorage.getItem('kiana-sw-reload')){sessionStorage.setItem('kiana-sw-reload','1');location.reload()}}).catch(function(e){console.warn('service worker cleanup',e)})})();</script>
 	</head>
 	<body>
 		<canvas id="canvas">
@@ -110,9 +109,9 @@ body {
 			<div id="status-notice"></div>
 		</div>
 
-		<script src="index.js"></script>
+		<script src="index.js?v=51e8d6f"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":16499484,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"serviceWorker":"index.service.worker.js"};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"index","experimentalVK":false,"fileSizes":{"index.wasm":32012415,"index-51e8d6f.pck":20959684},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4,"mainPack":"index-51e8d6f.pck"};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 
